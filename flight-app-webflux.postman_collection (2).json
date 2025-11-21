@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Flight App WebFlux",
+    "_postman_id": "fd2e19c5-7af2-4db7-93e0-9fae761f47cf",
+    "description": "Postman collection for Flight WebFlux API with H2 R2DBC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Airline",
+      "request": {
+        "method": "POST",
+        "header": [{
+          "key": "Content-Type",
+          "value": "application/json"
+        }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"airlineName\": \"Indigo\", \"active\": true }"
+        },
+        "url": {
+          "raw": "http://localhost:9090/api/v1.0/flight/airline/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["api", "v1.0", "flight", "airline", "add"]
+        }
+      }
+    },
+    {
+      "name": "Get All Airlines",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9090/api/v1.0/flight/airlines",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["api", "v1.0", "flight", "airlines"]
+        }
+      }
+    },
+    {
+      "name": "Add Flight",
+      "request": {
+        "method": "POST",
+        "header": [{
+          "key": "Content-Type",
+          "value": "application/json"
+        }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flightNumber\": \"AI-111\",\n  \"fromLocation\": \"DEL\",\n  \"toLocation\": \"HYD\",\n  \"departureTime\": \"2025-11-30T10:00:00\",\n  \"arrivalTime\": \"2025-11-30T12:00:00\",\n  \"price\": 4500,\n  \"totalSeats\": 200,\n  \"availableSeats\": 180,\n  \"airlineId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:9090/api/v1.0/flight/airline/inventory/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["api", "v1.0", "flight", "airline", "inventory", "add"]
+        }
+      }
+    },
+    {
+      "name": "Search Flights",
+      "request": {
+        "method": "POST",
+        "header": [{
+          "key": "Content-Type",
+          "value": "application/json"
+        }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"fromLocation\": \"DEL\", \"toLocation\": \"BOM\", \"date\": \"2025-11-30\" }"
+        },
+        "url": {
+          "raw": "http://localhost:9090/api/v1.0/flight/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["api", "v1.0", "flight", "search"]
+        }
+      }
+    },
+    {
+      "name": "Get Flight by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9090/api/v1.0/flight/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["api", "v1.0", "flight", "1"]
+        }
+      }
+    },
+    {
+      "name": "DEBUG - Get All Airlines",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9090/debug/db/airlines",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["debug", "db", "airlines"]
+        }
+      }
+    },
+    {
+      "name": "DEBUG - Get All Flights",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:9090/debug/db/flights",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "9090",
+          "path": ["debug", "db", "flights"]
+        }
+      }
+    }
+  ]
+}
